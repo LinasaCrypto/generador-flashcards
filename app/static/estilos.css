@@ -1,0 +1,76 @@
+:root {
+  --fondo: #f6f5f1; --panel: #ffffff; --texto: #1f2328; --suave: #5d646d;
+  --borde: #dcdad2; --acento: #8a3a5e; --sobre-acento: #ffffff; --tinte: #f6e7ee;
+  --error: #a32a1e; --aviso-fondo: #fff3cf; --aviso-texto: #604600;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #15181b; --panel: #1e2226; --texto: #eceae4; --suave: #a4abb3;
+    --borde: #353b41; --acento: #eba3c1; --sobre-acento: #2b1019; --tinte: #472a37;
+    --error: #ff9d90; --aviso-fondo: #40340f; --aviso-texto: #ffe49a;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100vh; background: var(--fondo); color: var(--texto);
+  font: 16px/1.55 system-ui, "Segoe UI", Roboto, sans-serif;
+}
+.contenedor { width: min(100% - 2rem, var(--ancho, 60rem)); margin-inline: auto; }
+.cabecera { padding: 1.5rem 0 1rem; }
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+.cabecera p { margin: .25rem 0 0; color: var(--suave); }
+.aviso {
+  margin: 0 0 1rem; padding: .6rem .9rem; border-radius: 8px;
+  background: var(--aviso-fondo); color: var(--aviso-texto); font-size: .92rem;
+}
+.panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 1.1rem; }
+label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: .35rem; }
+input, textarea, select {
+  width: 100%; padding: .6rem .7rem; font: inherit; color: inherit;
+  background: var(--panel); border: 1px solid var(--borde); border-radius: 8px;
+}
+textarea { resize: vertical; }
+button {
+  padding: .6rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--sobre-acento); background: var(--acento);
+  border: 1px solid var(--acento); border-radius: 8px;
+}
+button.secundario { color: var(--texto); background: transparent; border-color: var(--borde); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.suave { color: var(--suave); font-size: .92rem; }
+.error { color: var(--error); }
+.error:empty { display: none; }
+
+h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.columnas { display: grid; gap: 1rem; padding-bottom: 2rem; }
+.columnas > * { min-width: 0; }
+@media (min-width: 52rem) { .columnas { grid-template-columns: 22rem 1fr; align-items: start; } }
+.campo { margin-bottom: .9rem; }
+.pareja { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.pareja > * { min-width: 0; }
+form button.principal { width: 100%; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+#resultado { overflow-wrap: anywhere; }
+#prompt { margin-top: 1rem; border-top: 1px solid var(--borde); padding-top: .9rem; }
+#prompt summary { cursor: pointer; font-weight: 600; font-size: .92rem; color: var(--acento); }
+#prompt h3 { margin: .8rem 0 .15rem; font-size: .92rem; }
+#prompt p { margin: 0; white-space: pre-wrap; font-size: .9rem; overflow-wrap: anywhere; }
+#prompt div > p:first-child { margin-top: .5rem; }
+
+/* Estudio */
+#tarjeta { display: grid; align-content: center; justify-items: center; gap: .6rem; width: 100%; min-height: 15rem; padding: 1.5rem; text-align: center; color: var(--texto); background: var(--tinte); border-color: transparent; font-weight: 400; }
+#contenido { font-size: 1.2rem; max-width: 42ch; overflow-wrap: anywhere; }
+.navegar { display: flex; justify-content: space-between; align-items: center; margin-top: .75rem; }
+.pregunta { border: 0; border-top: 1px solid var(--borde); margin: 0; padding: 1rem 0; min-width: 0; }
+.pregunta legend { float: left; width: 100%; padding: 0; margin-bottom: .5rem; font-weight: 600; }
+.pregunta label { clear: both; display: flex; gap: .6rem; align-items: baseline; padding: .4rem .6rem; margin: 0; font-weight: 400; font-size: 1rem; border-radius: 8px; cursor: pointer; }
+.pregunta label:hover { background: var(--tinte); }
+.pregunta input { width: auto; flex: none; }
+.pregunta .bien { background: var(--tinte); font-weight: 600; }
+.pregunta .mal { color: var(--error); }
+.pregunta p { margin: .4rem .6rem 0; }
+#nota:not(:empty) { font-size: 1.2rem; font-weight: 600; }

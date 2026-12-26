@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flashcards y cuestionarios</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/estilos.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div class="contenedor">
+    <header class="cabecera">
+      <h1>Flashcards y cuestionarios</h1>
+      <p>Convierte tus apuntes en tarjetas o en un examen de práctica.</p>
+    </header>
+    <p id="aviso" class="aviso" hidden>Modo demo: crea ejercicios de completar, sin IA. Agrega tu clave en <code>.env</code> para usar la IA real.</p>
+    <main class="columnas">
+      <section class="panel">
+        <form id="formulario">
+          <div class="campo">
+            <label for="texto">Tus apuntes</label>
+            <textarea id="texto" name="texto" rows="9" maxlength="100000" placeholder="Pega aquí el material"></textarea>
+          </div>
+          <div class="campo">
+            <label for="archivo">O sube un PDF, TXT o MD</label>
+            <input id="archivo" name="archivo" type="file" accept=".pdf,.txt,.md">
+          </div>
+          <div class="campo">
+            <label for="tipo">Qué quieres crear</label>
+            <select id="tipo" name="tipo">
+              <option value="flashcards">Flashcards</option><option value="cuestionario">Cuestionario</option>
+            </select>
+          </div>
+          <div class="pareja campo">
+            <div>
+              <label for="dificultad">Dificultad</label>
+              <select id="dificultad" name="dificultad">
+                <option value="basica">Básica</option><option value="intermedia" selected>Intermedia</option><option value="avanzada">Avanzada</option>
+              </select>
+            </div>
+            <div>
+              <label for="cantidad">Cantidad</label>
+              <input id="cantidad" name="cantidad" type="number" min="3" max="20" value="8" required>
+            </div>
+          </div>
+          <button id="enviar" class="principal">Crear</button>
+          <p id="error" class="error" role="alert"></p>
+        </form>
+        <details id="prompt">
+          <summary>Ver el prompt que recibe la IA</summary>
+          <div></div>
+        </details>
+      </section>
+      <section id="resultado" class="panel">
+        <p id="vacio" class="suave">Aquí aparecerá tu material de estudio.</p>
+        <div id="flashcards" hidden>
+          <h2 id="titulo-tarjetas"></h2>
+          <button id="tarjeta" type="button"><span id="cara" class="suave"></span><span id="contenido" aria-live="polite"></span></button>
+          <div class="navegar">
+            <button id="anterior" class="secundario" type="button">Anterior</button>
+            <span id="posicion"></span>
+            <button id="siguiente" class="secundario" type="button">Siguiente</button>
+          </div>
+          <div class="acciones"><button id="exportar" class="secundario" type="button">Descargar CSV para Anki</button></div>
+        </div>
+        <form id="cuestionario" hidden>
+          <h2 id="titulo-cuestionario"></h2>
+          <div id="preguntas"></div>
+          <p id="nota" role="status"></p>
+          <button id="corregir">Corregir</button>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
